@@ -1,0 +1,30 @@
+# This workflow runs on pushes to any branch EXCEPT 'main'
+name: Build and Test
+
+on:
+  push:
+    branches-ignore:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm' # Cache npm dependencies for faster builds
+
+      - name: Install dependencies
+        run: npm ci # 'ci' is generally faster and safer for CI environments
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run tests # Placeholder for actual tests
+        run: echo "Running tests..." # In a real project, this would be 'npm test'
+
